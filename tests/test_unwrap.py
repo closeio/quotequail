@@ -455,6 +455,28 @@ Learn Spanish
                 "text": "Spanish Classes\nLearn Spanish",
             },
         ),
+        # Czech forward with en dashes around the marker
+        (
+            """Ahoj
+
+–––––––––– Přeposlaná zpráva –––––––––
+Od: Someone <sender@example.com>
+Datum: čt 6. 2. 2020 v 10:14
+Předmět: Schůzka
+Komu: <recipient@example.com>
+
+Zítra v deset.
+""",
+            {
+                "text_top": "Ahoj",
+                "type": "forward",
+                "from": "Someone <sender@example.com>",
+                "date": "čt 6. 2. 2020 v 10:14",
+                "subject": "Schůzka",
+                "to": "<recipient@example.com>",
+                "text": "Zítra v deset.",
+            },
+        ),
         # Forwarded Gmail Dutch
         (
             """Hello

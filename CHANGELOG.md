@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+* Recognize Czech forwarded messages and their headers, including forward
+  markers surrounded by en dashes.
+
 ## v0.5.4
 
 * Keep quoted HTML when the quoted content is only an image. Previously

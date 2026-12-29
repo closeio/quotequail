@@ -28,6 +28,7 @@ FORWARD_MESSAGES = [
     "Forwarded [mM]essage",
     "Mensaje reenviado",
     "Vidarebefordrat meddelande",
+    "Přeposlaná zpráva",  # Czech
     "Doorgestuurd [bB]ericht",  # Dutch
     # outlook
     "Original [mM]essage",
@@ -45,11 +46,13 @@ FORWARD_MESSAGES = [
 # some emails forwarded by Yahoo.
 FORWARD_LINE = "________________________________"
 
+FORWARD_DASHES = r"[-\u2013]{3,}"  # Hyphens or en dashes.
+
 FORWARD_PATTERNS = (
     [
         f"^{FORWARD_LINE}$",
     ]
-    + [f"^---+ ?{p} ?---+$" for p in FORWARD_MESSAGES]
+    + [f"^{FORWARD_DASHES} ?{p} ?{FORWARD_DASHES}$" for p in FORWARD_MESSAGES]
     + [f"^{p}:$" for p in FORWARD_MESSAGES]
 )
 
@@ -75,6 +78,7 @@ HEADER_MAP = {
     "от кого": "from",
     "från": "from",
     "van": "from",
+    "od": "from",
     "to": "to",
     "an": "to",
     "para": "to",
@@ -83,6 +87,7 @@ HEADER_MAP = {
     "кому": "to",
     "till": "to",
     "aan": "to",
+    "komu": "to",
     "cc": "cc",
     "kopie": "cc",
     "kopia": "cc",
@@ -112,6 +117,7 @@ HEADER_MAP = {
     "тема": "subject",
     "ämne": "subject",
     "onderwerp": "subject",
+    "předmět": "subject",
 }
 
 COMPILED_PATTERN_MAP = {
