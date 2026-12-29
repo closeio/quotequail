@@ -297,6 +297,20 @@ Email text.
                 "text": "Email text.",
             },
         ),
+        # Outlook forward sent by a delegate
+        (
+            """Von: John <john@example.com> im Auftrag von Jane <jane@example.com>
+Betreff: Termin
+
+Hallo
+""",
+            {
+                "type": "forward",
+                "from": "Jane <jane@example.com>",
+                "subject": "Termin",
+                "text": "Hallo",
+            },
+        ),
         # Long subject
         (
             """---------- Forwarded message ----------
