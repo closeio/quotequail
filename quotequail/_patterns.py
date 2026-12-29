@@ -68,6 +68,12 @@ FORWARD_STYLES = [
 
 HEADER_RE = re.compile(r"\*?([-\w ]+):\*?(.*)$", re.UNICODE)
 
+# Outlook renders the delegate first, followed by the From mailbox.
+ON_BEHALF_OF_RE = re.compile(
+    r"[^<>@]*<[^<>@\s]+@[^<>@\s]+> im Auftrag von "
+    r"([^<>@]*<[^<>@\s]+@[^<>@\s]+>)"
+)
+
 HEADER_MAP = {
     "from": "from",
     "von": "from",

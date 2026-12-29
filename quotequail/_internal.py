@@ -5,6 +5,7 @@ from ._patterns import (
     COMPILED_PATTERN_MAP,
     HEADER_MAP,
     HEADER_RE,
+    ON_BEHALF_OF_RE,
     REPLY_DATE_SPLIT_REGEX,
     STRIP_SPACE_CHARS,
 )
@@ -139,6 +140,12 @@ def extract_headers(
             else:
                 # no more headers found
                 break
+
+    # Apply this after joining any wrapped header lines.
+    if "from" in hdrs:
+        delegated = ON_BEHALF_OF_RE.fullmatch(hdrs["from"])
+        if delegated:
+            hdrs["from"] = delegated.group(1).strip()
 
     return hdrs, lines_processed
 

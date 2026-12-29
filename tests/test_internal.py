@@ -158,3 +158,25 @@ def test_extract_headers():
         },
         1,
     )
+
+
+def test_extract_headers_on_behalf_of():
+    assert extract_headers(
+        [
+            "Von: John <john@example.com> im Auftrag von",
+            "Jane <jane@example.com>",
+        ],
+        2,
+    ) == ({"from": "Jane <jane@example.com>"}, 2)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "John im Auftrag von Jane <jane@example.com>",
+        "John <john@example.com> im Auftrag von Jane",
+        "John <john@example.com>, Jane <jane@example.com>",
+    ],
+)
+def test_extract_headers_preserves_ambiguous_from(value):
+    assert extract_headers([f"Von: {value}"], 2) == ({"from": value}, 1)
