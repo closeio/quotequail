@@ -128,6 +128,10 @@ def extract_headers(
 
             if header_name in HEADER_MAP:
                 hdrs[HEADER_MAP[header_name]] = header_value.strip()
+            elif hdrs and n > lines_processed:
+                # Some clients put blank lines between known headers.
+                # An unknown label after a blank line starts the body.
+                break
             lines_processed = n + 1
         else:
             extend_lines += 1
