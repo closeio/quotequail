@@ -8,6 +8,18 @@ from quotequail import quote_html, unwrap_html
     [
         ("<p>html text</p>", None),
         (
+            "---------- Přeposlaná zpráva ----------<br>"
+            "Od: sender@example.com<br>"
+            "Předmět: Schůzka<br>"
+            "Komu: recipient@example.com",
+            {
+                "type": "forward",
+                "from": "sender@example.com",
+                "subject": "Schůzka",
+                "to": "recipient@example.com",
+            },
+        ),
+        (
             "Begin forwarded message:<br>\n<br>\nFrom: someone@example.com<br>\nTo: anyone@example.com<br>\nSubject: You won<br>\n",
             {
                 "type": "forward",
