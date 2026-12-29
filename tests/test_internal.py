@@ -123,6 +123,14 @@ def test_extract_headers():
         {"from": "b", "to": "c"},
         2,
     )
+    assert extract_headers(["From: b", "X-Mailer: app", "To: c"], 2) == (
+        {"from": "b", "to": "c"},
+        3,
+    )
+    assert extract_headers(["From: b", "To: c", "  ", "", "Note: hi"], 2) == (
+        {"from": "b", "to": "c"},
+        2,
+    )
     assert extract_headers(["From: b", "foo"], 2) == ({"from": "b foo"}, 2)
     assert extract_headers(["From: b", "foo"], 1) == ({"from": "b"}, 1)
     assert extract_headers(["From: b", "To: c", "", "other line"], 2) == (

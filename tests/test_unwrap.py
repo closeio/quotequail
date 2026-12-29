@@ -29,6 +29,26 @@ Learn Spanish
                 "text": "Spanish Classes\nLearn Spanish",
             },
         ),
+        # A colon in the first body line does not make it a header.
+        (
+            """Begin forwarded message:
+
+From: Someone <sender@example.com>
+To: recipient@example.com
+Subject: New customer
+
+Timezone: UTC
+Team Name: Example
+Plan: Basic
+""",
+            {
+                "type": "forward",
+                "from": "Someone <sender@example.com>",
+                "to": "recipient@example.com",
+                "subject": "New customer",
+                "text": "Timezone: UTC\nTeam Name: Example\nPlan: Basic",
+            },
+        ),
         # Apple Mail (10.9 and earlier) forward
         (
             """Hello
