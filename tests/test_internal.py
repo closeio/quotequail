@@ -55,6 +55,14 @@ from quotequail._internal import extract_headers, parse_reply
                 "from": "John Doe <john@doe.example>",
             },
         ),
+        # French Gmail, with no-break spaces
+        (
+            "Le\u00a0ven. 14 févr. 2020 à\u00a010:19, John Doe <john@doe.example> a écrit\u00a0:",
+            {
+                "date": "ven. 14 févr. 2020 à\u00a010:19",
+                "from": "John Doe <john@doe.example>",
+            },
+        ),
         # Spanish
         (
             "El 11/07/2012 06:13 p.m., John Doe escribió:",

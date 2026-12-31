@@ -3,7 +3,7 @@ import re
 REPLY_PATTERNS = [
     "^On (.*) wrote:$",  # apple mail/gmail reply
     "^Am (.*) schrieb (.*):$",  # German
-    "^Le (.*) a écrit :$",  # French
+    r"^Le\s(.*)\sa\sécrit\s:$",  # French (often with no-break spaces)
     "El (.*) escribió:$",  # Spanish
     r"^(.*) написал\(а\):$",  # Russian
     "^Den (.*) skrev (.*):$",  # Swedish
@@ -50,7 +50,7 @@ FORWARD_PATTERNS = (
         f"^{FORWARD_LINE}$",
     ]
     + [f"^---+ ?{p} ?---+$" for p in FORWARD_MESSAGES]
-    + [f"^{p}:$" for p in FORWARD_MESSAGES]
+    + [rf"^{p}\s?:$" for p in FORWARD_MESSAGES]
 )
 
 FORWARD_STYLES = [
@@ -66,7 +66,8 @@ FORWARD_STYLES = [
     ),
 ]
 
-HEADER_RE = re.compile(r"\*?([-\w ]+):\*?(.*)$", re.UNICODE)
+# French puts a no-break space (U+00A0 or U+202F) before the colon.
+HEADER_RE = re.compile(r"\*?([-\w \u00a0\u202f]+):\*?(.*)$", re.UNICODE)
 
 HEADER_MAP = {
     "from": "from",

@@ -1,5 +1,12 @@
 # Changes
 
+## Unreleased
+
+* Recognize French reply lines, forward markers and headers in plain text when
+  they contain a no-break space (U+00A0 or U+202F), as Gmail writes them
+  ("a écrit\u00a0:"). Previously `quote` left the quoted text expanded and
+  `unwrap` lost the sender and date.
+
 ## v0.5.4
 
 * Keep quoted HTML when the quoted content is only an image. Previously

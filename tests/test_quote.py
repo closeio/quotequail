@@ -172,6 +172,17 @@ def test_quote(text, expected, expected_quote_intro_line):
     assert quote(text, quote_intro_line=True) == expected_quote_intro_line
 
 
+@pytest.mark.parametrize("space", [" ", "\u00a0", "\u202f"])
+def test_french_reply_line(space):
+    intro = (
+        f"Le 6 janv. 2014 à 19:50, John Doe <john@doe.example> a écrit{space}:"
+    )
+    assert quote(f"Bonjour.\n\n{intro}\n\n> Some quoted text\n") == [
+        (True, f"Bonjour.\n\n{intro}"),
+        (False, "\n> Some quoted text\n"),
+    ]
+
+
 def test_limit():
     assert quote("Lorem\nIpsum\nDolor\nSit\nAmet", limit=2) == [
         (True, "Lorem\nIpsum"),
