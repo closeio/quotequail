@@ -409,6 +409,30 @@ Text after
                 "type": "forward",
             },
         ),
+        # French forward and headers with no-break spaces before the colon
+        (
+            """
+Text before
+
+Début du message réexpédié\u00a0:
+
+> De\u00a0: "Foo Bar" <from@example.com>
+> Date\u00a0: 14 novembre 2015 15:14:53 UTC+1
+> À\u202f: "'Ham Spam'" <to@example.com>
+> Objet\u202f: RE: The subject
+>
+> Text after
+""",
+            {
+                "date": "14 novembre 2015 15:14:53 UTC+1",
+                "from": '"Foo Bar" <from@example.com>',
+                "subject": "RE: The subject",
+                "text": "Text after",
+                "text_top": "Text before",
+                "to": "\"'Ham Spam'\" <to@example.com>",
+                "type": "forward",
+            },
+        ),
         # Forwarded French Thunderbird
         (
             """
